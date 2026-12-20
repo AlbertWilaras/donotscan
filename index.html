@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't scan that QR code</title>
+<meta name="description" content="A cute warning about QR code scams: where fake codes hide, what to check before you scan, what to do if you already scanned one, and a one-minute quiz with Officer Momo the bunny.">
+<meta property="og:title" content="Don't scan that QR code">
+<meta property="og:description" content="Fake QR codes lead to fake login and payment pages. Officer Momo shows you what to check first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e0244e' stroke-width='4'/%3E%3Cpath d='M7 7 L25 25' stroke='%23e0244e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffd3e2,#3b1729);--soft:light-dark(#fff4f8,#2b1020);--card:light-dark(#fff,#4c2038);
+  --ink:light-dark(#4a1830,#ffe6ef);--sub:light-dark(#7d3b5b,#f4bcd1);
+  --red:light-dark(#e0244e,#ff6f8e);--onred:light-dark(#fff,#2b1020);
+  --mint:#9fe3cc;--plum:#4a1830;--cream:#fffaf2;--pink:#ffb3c9;--yel:#ffe27a;
+  --deep:light-dark(#4a1830,#1f0914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Mochiy Pop One",system-ui,sans-serif;font-weight:400;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.6vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1}
+p{margin:0 0 1em;max-width:62ch}
+b{font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);align-items:center}
+.lede{font-size:clamp(17px,1.7vw,20px)}
+.note{font-size:15px;color:var(--sub)}
+.hero svg{display:block;width:100%;height:auto;max-height:min(72vh,560px)}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:700 17px/1 "Zen Maru Gothic",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.red,button.red{background:var(--red);border-color:var(--red);color:var(--onred)}
+button:disabled{cursor:default;opacity:.55}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:420px}}
+
+/* places */
+.places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.places li{background:var(--card);border-radius:28px;padding:20px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.places b{display:block;font-size:19px;line-height:1.25;margin-bottom:2px}
+.places span{color:var(--sub);font-size:16px}
+.ic{width:64px;height:64px;stroke:var(--plum);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+
+/* checks */
+.soft{background:var(--soft)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 40px}
+.checks li{position:relative;padding-left:46px}
+.checks li::before{content:"";position:absolute;left:0;top:2px;width:32px;height:30px;background:var(--red);clip-path:path("M16 29 C4 20 0 14 0 9 C0 4 4 0 9 0 C12 0 14.5 1.6 16 4 C17.5 1.6 20 0 23 0 C28 0 32 4 32 9 C32 14 28 20 16 29Z")}
+.checks b{display:block;font-size:20px;line-height:1.3;margin-bottom:2px}
+.checks span{color:var(--sub)}
+
+/* quiz */
+.qz .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.qz .wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:32px;padding:clamp(22px,3vw,36px)}
+.dots{display:flex;gap:8px;margin-bottom:14px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);opacity:.45}
+.dots i.now{opacity:1}
+.dots i.ok{background:var(--mint);border-color:var(--mint);opacity:1}
+.dots i.no{background:var(--red);border-color:var(--red);opacity:1}
+#prog{font-size:15px;color:var(--sub);margin-bottom:6px}
+#q{font-size:clamp(19px,2vw,22px);line-height:1.45;font-weight:700;min-height:3em}
+.ans{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.ans button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+#fb{min-height:1.6em}
+#fb p{margin:0 0 14px}
+#fb .yes{color:light-dark(#137a5a,#9fe3cc)}
+#fb .nope{color:var(--red)}
+
+/* already scanned */
+.deep{background:var(--deep);color:#ffe6ef}
+.deep h2{color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.steps li{background:#ffffff14;border-radius:24px;padding:20px 22px}
+.steps b{display:block;font-size:19px;color:#ffb3c9;margin-bottom:4px}
+footer{font-size:15px;color:#f4bcd1;padding-top:0}
+
+/* motion */
+.fl{transform-box:fill-box;transform-origin:center;animation:fl 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.earR{transform-origin:214px 175px;animation:wig 4s ease-in-out infinite}
+.armR{transform-origin:244px 352px;animation:stop 1.6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) scale(1.08)}}
+@keyframes wig{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(9deg)}90%{transform:rotate(-3deg)}}
+@keyframes stop{50%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.fl,.earR,.armR{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Don't scan that QR code</h1>
+      <p class="lede">Scammers stick fake QR codes on parking meters and slip them into emails, texts and parcels. One scan can open a fake login or payment page. Officer Momo's rule: <b>stop, check, and type the address yourself.</b></p>
+      <p class="note">The FBI and the FTC have both warned people about tampered and fake QR codes.</p>
+      <a class="btn red" href="#quiz">Take the one-minute quiz</a>
+    </div>
+
+    <svg viewBox="0 0 600 480" role="img" aria-label="Officer Momo, a cream bunny in a mint scarf, holds up a paw to stop you scanning a QR code that is crossed out in red. Momo says: Don't scan it!">
+      <defs>
+        <path id="ht" d="M0 9 C-13 -1 -9 -14 0 -6 C9 -14 13 -1 0 9Z"/>
+        <path id="sp" d="M0 -12 Q1.6 -1.6 12 0 Q1.6 1.6 0 12 Q-1.6 1.6 -12 0 Q-1.6 -1.6 0 -12Z"/>
+      </defs>
+
+      <circle cx="300" cy="258" r="214" fill="var(--soft)"/>
+      <ellipse cx="300" cy="458" rx="236" ry="14" fill="#4a1830" opacity=".12"/>
+
+      <!-- sign post + QR board -->
+      <rect x="440" y="350" width="20" height="104" rx="6" fill="#d9dce4" stroke="#4a1830" stroke-width="5"/>
+      <rect x="340" y="140" width="220" height="220" rx="22" fill="#fff" stroke="#4a1830" stroke-width="5"/>
+      <g id="qr"></g>
+      <path d="M526 360 L560 326 L560 342 Q560 360 542 360Z" fill="var(--yel)" stroke="#4a1830" stroke-width="3"/>
+      <circle cx="450" cy="250" r="96" fill="none" stroke="var(--red)" stroke-width="16"/>
+      <line x1="382" y1="182" x2="518" y2="318" stroke="var(--red)" stroke-width="16" stroke-linecap="round"/>
+
+      <!-- speech bubble -->
+      <path d="M326 30 H544 Q570 30 570 56 V84 Q570 110 544 110 H362 L298 150 L330 110 H326 Q300 110 300 84 V56 Q300 30 326 30Z" fill="#fff" stroke="#4a1830" stroke-width="5" stroke-linejoin="round"/>
+      <text x="435" y="79" text-anchor="middle" font-family="'Mochiy Pop One',system-ui,sans-serif" font-size="22" fill="#4a1830">Don't scan it!</text>
+
+      <!-- Officer Momo -->
+      <g stroke="#4a1830" stroke-width="5" stroke-linejoin="round">
+        <ellipse cx="126" cy="106" rx="30" ry="74" transform="rotate(-10 126 106)" fill="var(--cream)"/>
+        <ellipse cx="126" cy="112" rx="13" ry="52" transform="rotate(-10 126 112)" fill="var(--pink)" stroke="none"/>
+        <g class="earR">
+          <ellipse cx="216" cy="104" rx="30" ry="74" transform="rotate(14 216 104)" fill="var(--cream)"/>
+          <ellipse cx="216" cy="110" rx="13" ry="52" transform="rotate(14 216 110)" fill="var(--pink)" stroke="none"/>
+        </g>
+
+        <ellipse cx="170" cy="372" rx="92" ry="78" fill="var(--cream)"/>
+        <ellipse cx="170" cy="388" rx="50" ry="44" fill="#fff" stroke="none"/>
+        <ellipse cx="124" cy="444" rx="34" ry="18" fill="var(--cream)"/>
+        <ellipse cx="216" cy="444" rx="34" ry="18" fill="var(--cream)"/>
+        <ellipse cx="90" cy="382" rx="22" ry="34" transform="rotate(22 90 382)" fill="var(--cream)"/>
+
+        <path d="M94 318 Q170 352 246 318 L248 338 Q170 372 92 338Z" fill="var(--mint)" stroke-width="4"/>
+        <path d="M206 342 L230 394 L206 390 L194 348Z" fill="var(--mint)" stroke-width="4"/>
+        <path d="M150 368 L155 381 L169 381 L158 389 L162 403 L150 395 L138 403 L142 389 L131 381 L145 381Z" fill="var(--yel)" stroke-width="3"/>
+
+        <ellipse cx="170" cy="238" rx="112" ry="92" fill="var(--cream)"/>
+        <path d="M114 212 L146 220 M226 212 L194 220" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="132" cy="242" rx="13" ry="17" fill="#4a1830" stroke="none"/>
+        <ellipse cx="208" cy="242" rx="13" ry="17" fill="#4a1830" stroke="none"/>
+        <circle cx="137" cy="235" r="5" fill="#fff" stroke="none"/><circle cx="213" cy="235" r="5" fill="#fff" stroke="none"/>
+        <circle cx="128" cy="250" r="2" fill="#fff" stroke="none"/><circle cx="204" cy="250" r="2" fill="#fff" stroke="none"/>
+        <ellipse cx="102" cy="270" rx="18" ry="10" fill="#ff9fbd" stroke="none" opacity=".8"/>
+        <ellipse cx="238" cy="270" rx="18" ry="10" fill="#ff9fbd" stroke="none" opacity=".8"/>
+        <path d="M163 257 Q170 264 177 257 Q170 252 163 257Z" fill="#ff8fb0" stroke-width="2.5"/>
+        <path d="M156 268 Q163 278 170 268 Q177 278 184 268" fill="none" stroke-width="4" stroke-linecap="round"/>
+
+        <g class="armR">
+          <ellipse cx="270" cy="318" rx="22" ry="44" transform="rotate(48 270 318)" fill="var(--cream)"/>
+          <circle cx="302" cy="280" r="30" fill="var(--cream)"/>
+          <ellipse cx="302" cy="288" rx="11" ry="9" fill="var(--pink)" stroke="none"/>
+          <circle cx="288" cy="268" r="5" fill="var(--pink)" stroke="none"/>
+          <circle cx="302" cy="263" r="5" fill="var(--pink)" stroke="none"/>
+          <circle cx="316" cy="268" r="5" fill="var(--pink)" stroke="none"/>
+        </g>
+      </g>
+
+      <use href="#ht" class="fl" x="52" y="176" fill="var(--red)"/>
+      <use href="#ht" class="fl" x="578" y="400" fill="#ff8fb0" style="--d:-1.1s"/>
+      <use href="#sp" class="fl" x="262" y="62" fill="var(--yel)" style="--d:-.6s"/>
+      <use href="#sp" class="fl" x="38" y="318" fill="var(--yel)" style="--d:-2s"/>
+      <use href="#sp" class="fl" x="586" y="232" fill="var(--yel)" style="--d:-1.5s"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Where fake codes hide</h2>
+    <p>Anyone with a printer and a sticker can put a code anywhere. These are the spots scammers like best.</p>
+    <ul class="places">
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="36" width="12" height="24" rx="3" fill="#d9dce4"/><rect x="13" y="5" width="38" height="34" rx="13" fill="#9fe3cc"/><rect x="21" y="12" width="22" height="10" rx="3" fill="#fff"/><rect x="30" y="25" width="11" height="11" rx="2" fill="#e0244e"/></svg>
+        <div><b>Parking meters and pay stations</b><span>A sticker over the real code sends your card number to a fake payment page.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M41 42 Q56 42 54 58" fill="none"/><rect x="14" y="6" width="28" height="52" rx="7" fill="#9fe3cc"/><rect x="19" y="12" width="18" height="10" rx="2" fill="#fff"/><rect x="22" y="32" width="12" height="12" rx="2" fill="#e0244e"/></svg>
+        <div><b>Electric car chargers</b><span>Fake "scan to start charging" stickers ask for your card details.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="14" width="50" height="36" rx="6" fill="#fff"/><path d="M8 19 L32 35 L56 19" fill="none"/><rect x="40" y="36" width="11" height="11" rx="2" fill="#e0244e"/></svg>
+        <div><b>Emails</b><span>A code in an email slips past link checkers. Watch for fake bank, delivery and work sign-in messages.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="5" width="28" height="54" rx="7" fill="#fff"/><rect x="23" y="14" width="18" height="11" rx="4" fill="#ffb3c9"/><rect x="26" y="31" width="12" height="12" rx="2" fill="#e0244e"/></svg>
+        <div><b>Text messages</b><span>"Your parcel is on hold" or "your account is locked" plus a code to scan.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="20" width="48" height="36" rx="4" fill="#f3c99a"/><rect x="28" y="20" width="8" height="36" fill="#fff4f8"/><path d="M8 30 H56" fill="none"/><rect x="41" y="38" width="10" height="10" rx="2" fill="#e0244e"/></svg>
+        <div><b>Parcels you didn't order</b><span>A surprise box with a "scan to claim your gift" card is after your details.</span></div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 48 L16 16 H48 L57 48Z" fill="#cdeaf6"/><rect x="25" y="25" width="16" height="20" rx="2" fill="#fff" transform="rotate(-8 33 35)"/><rect x="28" y="30" width="9" height="9" rx="1.5" fill="#e0244e" transform="rotate(-8 33 35)"/></svg>
+        <div><b>Flyers, posters and windshields</b><span>A code on a flyer or poster can be swapped by anyone, and nobody checks it.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Check these before you scan</h2>
+    <ul class="checks">
+      <li><b>Did I expect this code?</b><span>Codes in emails, texts, letters and parcels you weren't expecting are the main trick. Skip them.</span></li>
+      <li><b>Is it a sticker?</b><span>On meters, chargers and posters, run a finger over the code. A sticker on top of the printed one is a red flag.</span></li>
+      <li><b>What does the link say?</b><span>Your camera shows the web address before it opens. Look for misspellings, odd endings and short links that hide where they go.</span></li>
+      <li><b>Can I type it myself instead?</b><span>For anything that wants a login or a payment, open the official app or type the website you already know.</span></li>
+      <li><b>Is it asking me to install something?</b><span>Never install an app from a QR link. Get apps only from your phone's app store.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band qz" id="quiz">
+  <div class="wrap">
+    <div>
+      <h2>Scan it or skip it?</h2>
+      <p>Six real-life moments. Pick what you'd do, and Momo will tell you why.</p>
+    </div>
+    <div class="card">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p id="prog">Question 1 of 6</p>
+      <p id="q">A sticker on a parking meter says "Scan to pay".</p>
+      <div class="ans" id="ans">
+        <button id="a-scan" type="button" aria-pressed="false">Scan it</button>
+        <button id="a-skip" type="button" class="red" aria-pressed="false">Skip it</button>
+      </div>
+      <div id="fb" aria-live="polite"></div>
+      <button id="nextq" type="button" hidden>Next</button>
+    </div>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap">
+    <h2>Already scanned one?</h2>
+    <p>Don't panic. Do these now.</p>
+    <ul class="steps">
+      <li><b>Stop typing</b>Close the page. Don't enter anything else.</li>
+      <li><b>Entered a password?</b>Change it, and anywhere else you use the same one. Turn on two-step sign-in.</li>
+      <li><b>Entered card details?</b>Call the number on the back of your card and tell them what happened.</li>
+      <li><b>Installed something?</b>Delete it, and keep an eye on your accounts for anything you don't recognise.</li>
+      <li><b>Report it</b>In the US, report it at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>. Tell the business whose meter, charger or sign had the fake code too.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band deep">
+  <div class="wrap">Officer Momo is an original character made for this page. Share it with anyone who pays for parking with their phone.</div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // decorative, non-scannable QR-style grid (random squares, no real data)
+  const n = 21, m = 188 / n, ox = 356, oy = 156;
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const inFinder = (r, c) => (r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8);
+  const cells = [];
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!inFinder(r, c) && rnd() < 0.48) {
+      cells.push(`<rect x="${(ox + c * m).toFixed(1)}" y="${(oy + r * m).toFixed(1)}" width="${(m - 0.8).toFixed(1)}" height="${(m - 0.8).toFixed(1)}" rx="1.8"/>`);
+    }
+  }
+  const finder = (r, c) => {
+    const x = ox + c * m, y = oy + r * m;
+    return `<rect x="${x}" y="${y}" width="${7 * m}" height="${7 * m}" rx="7"/>` +
+      `<rect x="${x + m}" y="${y + m}" width="${5 * m}" height="${5 * m}" rx="4" fill="#fff"/>` +
+      `<rect x="${x + 2 * m}" y="${y + 2 * m}" width="${3 * m}" height="${3 * m}" rx="3"/>`;
+  };
+  const qr = $('qr');
+  qr.setAttribute('fill', '#4a1830');
+  qr.innerHTML = cells.join('') + finder(0, 0) + finder(0, n - 7) + finder(n - 7, 0);
+
+  // quiz
+  const Q = [
+    { q: 'A sticker on a parking meter says "Scan to pay".', ok: false,
+      why: "Stickers are easy to put over the real thing. Pay with the parking company's official app, or the card slot on the meter." },
+    { q: 'An email that looks like it is from your bank asks you to scan a code to unlock your account.', ok: false,
+      why: "Banks don't unlock accounts through a QR code in an email. Open your bank's app or type its website yourself." },
+    { q: "The museum's printed wall sign has a code for the audio guide, and your camera's preview shows the museum's own web address.", ok: true,
+      why: "It's printed by the venue and the address matches. Still, never type a password or card number into a page you reached this way." },
+    { q: 'A parcel you never ordered arrives with a card inside: "Scan to claim your free gift".', ok: false,
+      why: 'Surprise parcels with QR codes are a known way to get your details. Throw the card away.' },
+    { q: 'A text says your delivery is on hold and shows a QR code to reschedule it.', ok: false,
+      why: "Couriers don't need you to scan anything. Look up the tracking number in the courier's own app or website." },
+    { q: "The menu in a restaurant has a code printed on it, the preview shows the restaurant's website, and it just opens the menu.", ok: true,
+      why: 'Fine for reading a menu. If it suddenly asks you to log in or pay, close it and ask the staff.' }
+  ];
+  let i = 0, score = 0;
+  const marks = [];
+
+  const drawDots = () => {
+    $('dots').innerHTML = Q.map((_, k) => `<i class="${marks[k] || (k === i ? 'now' : '')}"></i>`).join('');
+  };
+
+  const show = () => {
+    const done = i >= Q.length;
+    $('ans').hidden = done;
+    drawDots();
+    if (done) {
+      $('prog').textContent = 'All done';
+      $('q').textContent = `You got ${score} of ${Q.length}.`;
+      $('fb').innerHTML = score === Q.length
+        ? '<p class="yes"><b>Perfect.</b> Officer Momo is very proud of you.</p>'
+        : '<p>When in doubt, skip it and type the address yourself. That one habit stops nearly every QR trick.</p>';
+      $('nextq').textContent = 'Play again';
+      $('nextq').hidden = false;
+      return;
+    }
+    $('prog').textContent = `Question ${i + 1} of ${Q.length}`;
+    $('q').textContent = Q[i].q;
+    $('fb').innerHTML = '';
+    $('nextq').hidden = true;
+    for (const b of [$('a-scan'), $('a-skip')]) { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }
+  };
+
+  const answer = (scan, btn) => {
+    const it = Q[i];
+    const right = scan === it.ok;
+    if (right) score++;
+    marks[i] = right ? 'ok' : 'no';
+    btn.setAttribute('aria-pressed', 'true');
+    $('a-scan').disabled = $('a-skip').disabled = true;
+    $('fb').innerHTML = `<p><b class="${right ? 'yes' : 'nope'}">${right ? 'Right!' : 'Not quite.'}</b> ${it.ok ? 'This one is okay to scan.' : 'Skip this one.'} ${it.why}</p>`;
+    $('nextq').textContent = i < Q.length - 1 ? 'Next' : 'See my score';
+    $('nextq').hidden = false;
+    drawDots();
+    $('nextq').focus();
+  };
+
+  $('a-scan').addEventListener('click', e => answer(true, e.currentTarget));
+  $('a-skip').addEventListener('click', e => answer(false, e.currentTarget));
+  $('nextq').addEventListener('click', () => {
+    if (i >= Q.length) { i = 0; score = 0; marks.length = 0; } else { i++; }
+    show();
+  });
+
+  show();
+}
+</script>
+</body>
+</html>
